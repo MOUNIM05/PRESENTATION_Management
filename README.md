@@ -124,3 +124,11 @@ Ne pas sélectionner `microsoft-experience` comme Root Directory avec les chemin
 Le fichier `.vercelignore` exclut les caches, dépendances locales, captures et compilations de l'envoi par la CLI. Les assets avec noms hachés sont produits par Vite ; ne pas modifier manuellement le dossier `dist`.
 
 Références officielles : [Vite sur Vercel](https://vercel.com/docs/frameworks/frontend/vite), [configuration du projet](https://vercel.com/docs/project-configuration), [versions Node.js](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+
+### Correction de l'erreur npm ci sous Linux
+
+Le lockfile contenait 71 dépendances optionnelles sans numéro de version, notamment les binaires Linux de Rollup, esbuild, Tailwind et Lightning CSS. Cette anomalie pouvait laisser fonctionner les dépendances déjà installées sous Windows tout en empêchant l'installation sur Vercel. Ces entrées ont été complétées à partir des métadonnées npm correspondant aux versions attendues ; les versions déjà verrouillées ont été conservées.
+
+`npm run test:install` vérifie maintenant l'intégrité de ces entrées avant chaque compilation. La commande `npm ci` a également été validée en mode simulation avec la cible Linux x64/glibc. Cela vérifie le lockfile et la résolution des dépendances ; cela ne remplace pas une compilation exécutée sur un serveur Linux.
+
+Après avoir poussé le commit de correction, créer un nouveau déploiement Vercel en désactivant **Use existing Build Cache**. Vérifier que le déploiement utilise ce nouveau commit et que **Root Directory** reste la racine du dépôt (`./`). Ne pas remplacer la commande d'installation par un `npm ci` sans le préfixe `microsoft-experience`, car le lockfile se trouve dans ce sous-dossier.
