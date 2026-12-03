@@ -1,0 +1,11 @@
+{
+  "name": "microsoft-management-project",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix microsoft-experience run dev",
+    "build": "npm --prefix microsoft-experience run build",
+    "preview": "npm --prefix microsoft-experience run preview",
+    "test:e2e": "npm --prefix microsoft-experience run test:e2e",
+    "test:components": "npm --prefix microsoft-experience run test:components"
+  }
+}
