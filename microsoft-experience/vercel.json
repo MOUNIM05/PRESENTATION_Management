@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm ci --prefix microsoft-experience --include=dev",
+  "installCommand": "npm ci --include=dev --include=optional",
   "buildCommand": "npm run build",
-  "outputDirectory": "microsoft-experience/dist",
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

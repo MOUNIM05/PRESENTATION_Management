@@ -102,33 +102,61 @@ Dans cet environnement, le lancement de Chrome est bloqué par une restriction d
 
 ## Publier sur Vercel
 
-La configuration `vercel.json` à la racine prépare le déploiement du dépôt complet :
+L'application autonome se trouve dans **`microsoft-experience`**. Le `package.json` racine fournit uniquement des raccourcis pour travailler depuis le dépôt : il ne déclare aucun workspace et ne possède pas de lockfile. Vercel doit utiliser le dossier de l'application comme racine.
 
-| Réglage Vercel | Valeur |
+La configuration existante a été déplacée vers `microsoft-experience/vercel.json`. Elle conserve le routage de l'application et fixe les commandes relativement à ce dossier, sans `--prefix`.
+
+| Réglage Vercel | Valeur exacte |
 | --- | --- |
-| Root Directory | Racine du dépôt (`./`) |
+| Root Directory | `microsoft-experience` |
 | Framework Preset | Vite |
 | Node.js | 24.x |
-| Install Command | `npm ci --prefix microsoft-experience --include=dev` |
+| Install Command | `npm ci --include=dev --include=optional` |
 | Build Command | `npm run build` |
-| Output Directory | `microsoft-experience/dist` |
+| Output Directory | `dist` |
+| Variables d'environnement | Aucune requise |
 
-1. Enregistrer les changements avec Git et pousser le dépôt sur GitHub depuis votre terminal.
-2. Dans Vercel, choisir **Add New → Project**, puis importer ce dépôt.
-3. Conserver la racine du dépôt comme **Root Directory**. Les commandes sont fournies par `vercel.json` ; retirer les anciennes surcharges contradictoires dans les paramètres du projet.
-4. Cliquer sur **Deploy**. Aucune variable d'environnement ni base de données n'est nécessaire.
-5. Vérifier l'accueil, une ancre telle que `/#strategie`, le mode présentation et `/?no3d` sur l'URL publiée.
+### Mettre à jour le projet Vercel existant
 
-Ne pas sélectionner `microsoft-experience` comme Root Directory avec les chemins ci-dessus : ils sont relatifs à la racine du dépôt. La configuration impose l'installation dans le sous-dossier et utilise son lockfile pour des dépendances reproductibles. Les outils de compilation sont explicitement inclus. Une réécriture vers `index.html` prend en charge les accès directs à l'application.
+1. Enregistrer les fichiers corrigés dans Git puis pousser le commit sur GitHub.
+2. Dans le projet Vercel existant, ouvrir **Settings → Build and Deployment**.
+3. Définir **Root Directory** à `microsoft-experience` et enregistrer. Ce paramètre du tableau de bord n'est pas modifiable par `vercel.json`.
+4. Supprimer les anciennes surcharges ou les remplacer par les valeurs du tableau. Retirer notamment l'ancienne commande `npm ci --prefix microsoft-experience --include=dev` et l'ancien chemin de sortie `microsoft-experience/dist` : ils ne sont plus valables depuis la nouvelle racine.
+5. Ouvrir le nouveau déploiement déclenché par le push. Si nécessaire, utiliser **Deployments → Create Deployment** et sélectionner `main` ou le SHA du nouveau commit.
+6. Vérifier le commit dans **Source**. Le bouton **Redeploy** réutilise le commit de la tentative sélectionnée ; il ne prend pas automatiquement le code le plus récent.
+7. Lors d'un redéploiement du bon commit, désactiver **Use existing Build Cache** si cette option est proposée.
+8. Après l'état **Ready**, ouvrir l'URL publique, tester `/#strategie`, le mode présentation et `/?no3d`.
 
-Le fichier `.vercelignore` exclut les caches, dépendances locales, captures et compilations de l'envoi par la CLI. Les assets avec noms hachés sont produits par Vite ; ne pas modifier manuellement le dossier `dist`.
+Ne pas recréer un projet Vercel si le projet existant est déjà relié au bon dépôt GitHub. Aucun déploiement ni aucune URL publique ne sont déclarés vérifiés tant que ce processus distant n'a pas réussi.
 
-Références officielles : [Vite sur Vercel](https://vercel.com/docs/frameworks/frontend/vite), [configuration du projet](https://vercel.com/docs/project-configuration), [versions Node.js](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+### Vérifications locales
 
-### Correction de l'erreur npm ci sous Linux
+Depuis la racine du dépôt :
 
-Le lockfile contenait 71 dépendances optionnelles sans numéro de version, notamment les binaires Linux de Rollup, esbuild, Tailwind et Lightning CSS. Cette anomalie pouvait laisser fonctionner les dépendances déjà installées sous Windows tout en empêchant l'installation sur Vercel. Ces entrées ont été complétées à partir des métadonnées npm correspondant aux versions attendues ; les versions déjà verrouillées ont été conservées.
+```powershell
+npm run test:install
+npm run build
+npm run test:components
+```
 
-`npm run test:install` vérifie maintenant l'intégrité de ces entrées avant chaque compilation. La commande `npm ci` a également été validée en mode simulation avec la cible Linux x64/glibc. Cela vérifie le lockfile et la résolution des dépendances ; cela ne remplace pas une compilation exécutée sur un serveur Linux.
+Ou directement dans le dossier retenu pour Vercel :
 
-Après avoir poussé le commit de correction, créer un nouveau déploiement Vercel en désactivant **Use existing Build Cache**. Vérifier que le déploiement utilise ce nouveau commit et que **Root Directory** reste la racine du dépôt (`./`). Ne pas remplacer la commande d'installation par un `npm ci` sans le préfixe `microsoft-experience`, car le lockfile se trouve dans ce sous-dossier.
+```powershell
+cd microsoft-experience
+npm ci --include=dev --include=optional
+npm run build
+```
+
+L'installation complète nécessite un accès au registre npm et l'exécution des scripts natifs des dépendances. Dans l'environnement agent, ces scripts et le navigateur ont rencontré la restriction Windows `spawn EPERM`. Les simulations d'installation Linux valident le lockfile et la résolution des dépendances ; elles ne constituent pas une compilation sous Linux.
+
+### Comprendre le message npm
+
+Les lignes `Enable running a command in the context of the configured workspaces`, `--workspaces` et `exited with 1` sont un extrait de l'aide et de la fin du journal. Elles n'indiquent pas, à elles seules, la cause initiale. Aucun conflit de workspace n'a été identifié dans les fichiers de ce dépôt.
+
+Le lockfile contenait auparavant 71 dépendances optionnelles sans version, dont des binaires Linux. Elles ont été réparées sans changer les versions déjà verrouillées. `npm run test:install` contrôle ce défaut et les quatre binaires Linux nécessaires avant chaque compilation.
+
+Si le nouveau déploiement échoue encore, relever les premières lignes `npm error`, le commit utilisé et la commande d'installation. Le diagnostic doit alors partir de cette erreur complète, et non de la liste d'options située à la fin du journal.
+
+Le détail de l'analyse et des résultats effectivement exécutés est disponible dans [docs/VERCEL-DIAGNOSTIC.md](docs/VERCEL-DIAGNOSTIC.md).
+
+Références officielles : [configuration du build Vercel](https://vercel.com/docs/builds/configure-a-build), [Vite sur Vercel](https://vercel.com/docs/frameworks/frontend/vite), [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/).
