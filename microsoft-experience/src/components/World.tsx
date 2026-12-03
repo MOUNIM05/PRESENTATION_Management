@@ -4,9 +4,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Float, Lightformer, RoundedBox, Line, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { products } from '../data/content';
+import { WorldFallback as Fallback, worldColors as colors } from './WorldFallback';
 
-type WorldProps = { active: number; reduced: boolean; progress: MutableRefObject<number>; product: number; onProduct: (index: number) => void; swot: number; onSwot: (index: number) => void; onReady: () => void };
-const colors = ['#f35325', '#81bc06', '#05a6f0', '#ffba08'];
+export type WorldProps = { active: number; reduced: boolean; progress: MutableRefObject<number>; product: number; onProduct: (index: number) => void; swot: number; onSwot: (index: number) => void; onReady: () => void };
 
 export function MicrosoftSculpture({ reduced = false }: { reduced?: boolean }) {
   const group = useRef<THREE.Group>(null);
@@ -183,11 +183,6 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch() { document.body.dataset.webgl = 'fallback'; }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
-}
-
-function Fallback({ active, onReady }: { active: number; onReady: () => void }) {
-  useEffect(() => { onReady(); }, [onReady]);
-  return <div className={`world-fallback ${active === 11 ? 'ending' : ''}`} aria-hidden="true"><div className="fallback-sculpture">{colors.map(c => <i key={c} style={{ background: c }} />)}</div><div className="fallback-orbit" /></div>;
 }
 
 function World(props: WorldProps) {

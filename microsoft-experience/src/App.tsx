@@ -1,13 +1,13 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { BookOpen, ChevronLeft, ChevronRight, Plus, ExternalLink, Keyboard, Lightbulb } from 'lucide-react';
 import { scenes, sources } from './data/content';
 import { useAmbientSound, useExperience } from './hooks/useExperience';
 import { Dialog, MicrosoftMark, PhotoCredits } from './components/UI';
 import { ExperienceHeader, ExperienceControls, SceneRail } from './components/ExperienceChrome';
+import { WorldStage } from './components/WorldStage';
 import { Hero, Introduction, Contents, Culture, Leadership, Strategy, CloudAI, Organization, BusinessCase, SwotAnalysis, Future, Finale } from './components/Scenes';
 
-const World = lazy(() => import('./components/World'));
 type Modal = 'about' | 'sources' | 'notes' | 'questions' | null;
 
 export default function App() {
@@ -73,7 +73,7 @@ export default function App() {
   return <MotionConfig reducedMotion="user"><div className={`experience ${presentation ? 'presentation' : ''} ${ready ? 'is-ready' : ''}`}>
     <a href="#main-content" className="skip-link">Aller au contenu</a>
     <div className="atmosphere" aria-hidden="true" /><div className="grain" aria-hidden="true" />
-    <Suspense fallback={<div className="world-suspense" />}><World active={active} reduced={reduced} progress={progress} product={product} onProduct={setProduct} swot={swot} onSwot={setSwot} onReady={markReady} /></Suspense>
+    <WorldStage active={active} reduced={reduced} progress={progress} product={product} onProduct={setProduct} swot={swot} onSwot={setSwot} onReady={markReady} />
     <div className="scroll-progress" role="progressbar" aria-label="Progression dans l’expérience" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(overallProgress * 100)}><div style={{ transform: `scaleX(${overallProgress})` }} /></div>
     <ExperienceHeader active={active} menuOpen={menuOpen} navigate={go} onToggleMenu={() => setMenuOpen(value => !value)} onCloseMenu={() => setMenuOpen(false)} onAbout={() => setModal('about')} onSources={() => setModal('sources')} onPresentation={() => void togglePresentation()} />
 

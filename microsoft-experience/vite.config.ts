@@ -4,10 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  build: {
-    rollupOptions: { output: { manualChunks: {
-      'three-engine': ['three', '@react-three/fiber', '@react-three/drei'],
-      'motion': ['gsap', 'framer-motion', 'lenis'],
-    } } },
-  },
+  // Rollup separe World via son import dynamique. Forcer un groupe Three.js
+  // absorberait les dependances partagees et ferait precharger la 3D avec React.
 });
