@@ -74,7 +74,7 @@ React 18, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP/ScrollTrigge
 
 Le moteur 3D est chargé à la demande et ne fait pas partie des modules préchargés avec la page. Le mode `?no3d` utilise directement une composition CSS sans télécharger Three.js. Une erreur de chargement de la 3D conserve la présentation et cette composition de repli. Une seule scène WebGL persistante est utilisée ; l’éclairage d’environnement est calculé une fois, le ratio de pixels est plafonné et les particules partagent une géométrie. Le mode de mouvement réduit utilise un rendu à la demande. Aucun modèle 3D externe ni HDR distant n’est nécessaire. Une composition CSS permet de conserver le parcours sans WebGL ou après une perte de contexte.
 
-Ajouter `?no3d` à l’URL permet de vérifier explicitement le mode de repli. Les portraits proviennent de sources externes et possèdent un état de repli lorsque le réseau est indisponible. L’ambiance sonore est synthétisée localement et ne démarre qu’après une action volontaire.
+Ajouter `?no3d` à l’URL permet de vérifier explicitement le mode de repli. Le portrait de Bill Gates est intégré localement ; ceux de Paul Allen et Satya Nadella proviennent de sources externes et possèdent un état de repli lorsque le réseau est indisponible. L’ambiance sonore est synthétisée localement et ne démarre qu’après une action volontaire.
 
 ## Contenu et sources
 
@@ -85,7 +85,7 @@ Les quinze références sont accessibles depuis l’icône livre, à côté du m
 Crédits photographiques :
 
 - Satya Nadella : Brian Smale / Microsoft, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://news.microsoft.com/source/exec/satya-nadella/).
-- Bill Gates : Simon Davis / DFID, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [source](https://commons.wikimedia.org/wiki/File:Bill_Gates_June_2015.png).
+- Bill Gates : portrait fourni pour cette présentation, conservé dans `microsoft-experience/public/images/bill-gates.jpg`.
 - Paul Allen : Miles Harris, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [source](https://commons.wikimedia.org/wiki/File:Paul_G._Allen.jpg).
 
 Les portraits sont recadrés et présentés en niveaux de gris par CSS. Les licences des photographies demeurent applicables aux adaptations. Les marques appartiennent à leurs propriétaires. Ce projet est indépendant de Microsoft. La direction artistique est originale et s’inspire des principes d’interaction de [Shader](https://www.shader.se/).

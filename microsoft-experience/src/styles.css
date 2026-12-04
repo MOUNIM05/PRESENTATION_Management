@@ -134,6 +134,11 @@ h1 { font: 400 clamp(72px, 8vw, 132px)/.99 var(--display); letter-spacing: -.075
 h1 > span { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; letter-spacing: -.065em; color: #d0e2f7; }
 .hero-translation { margin-top: 24px; font-size: 16px; line-height: 1.65; color: #b8cbe2; }
 .hero-description { max-width: 490px; margin-top: 18px; font-size: 16px; line-height: 1.85; color: #8fa3bf; }
+.hero-presenters { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--blue); }
+.hero-presenters .small-label { margin-bottom: 8px; }
+.hero-presenters ol { display: flex; flex-wrap: wrap; gap: 6px 36px; margin: 0; padding-left: 1.25rem; list-style: decimal; }
+.hero-presenters li { font-size: 16px; line-height: 1.65; font-weight: 500; color: #d5e4f8; }
+.hero-presenters li::marker { color: #88a3c4; }
 .hero-cta { gap: 25px; margin-top: 28px; padding: 9px 10px 9px 20px; background: #e0edfb; border-radius: 40px; }
 .hero-cta .round-icon { width: 32px; height: 32px; border: 0; background: #123653; color: white; transition: transform .3s; }
 .hero-cta:hover .round-icon { transform: rotate(90deg); }

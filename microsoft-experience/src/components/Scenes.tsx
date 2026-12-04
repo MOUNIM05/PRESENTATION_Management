@@ -15,6 +15,10 @@ export function Hero({ navigate }: SceneProps) {
       <h1 className="reveal">Beyond<br /><span>Technology.</span></h1>
       <p className="hero-translation reveal">Au-delà de la technologie.</p>
       <p className="hero-description reveal">Derrière chaque innovation, une vision.<br />Derrière chaque transformation, des femmes et des hommes.</p>
+      <div className="hero-presenters reveal" aria-label="Présentateurs">
+        <span className="small-label">PRÉSENTÉ PAR</span>
+        <ol><li>Abdelmounim Maani</li><li>Oussama Laqsour</li></ol>
+      </div>
       <button className="primary-button hero-cta reveal" onClick={() => navigate('introduction')}>Entrer dans l’expérience <span className="round-icon"><Plus size={17} /></span></button>
     </div>
     <div className="hero-bottom">
@@ -61,7 +65,7 @@ export function Culture() {
 }
 
 const leaders = [
-  { name: 'Bill Gates', role: 'COFONDATEUR', era: 'L’ambition entrepreneuriale', title: 'Voir le potentiel.<br />Construire un marché.', text: 'Avec Paul Allen, Bill Gates transforme une intuition sur le logiciel en projet d’entreprise. Cette histoire illustre la rencontre entre expertise, vision et capacité à saisir une opportunité.', principle: 'Vision · Exigence · Passage à l’échelle', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bill_Gates_June_2015.png/800px-Bill_Gates_June_2015.png', credit: 'Simon Davis / DFID · CC BY 2.0', source: 2 },
+  { name: 'Bill Gates', role: 'COFONDATEUR', era: 'L’ambition entrepreneuriale', title: 'Voir le potentiel.<br />Construire un marché.', text: 'Avec Paul Allen, Bill Gates transforme une intuition sur le logiciel en projet d’entreprise. Cette histoire illustre la rencontre entre expertise, vision et capacité à saisir une opportunité.', principle: 'Vision · Exigence · Passage à l’échelle', image: '/images/bill-gates.jpg', credit: 'Portrait fourni pour cette présentation', source: 2 },
   { name: 'Paul Allen', role: 'COFONDATEUR', era: 'L’intuition de l’innovation', title: 'Repérer la rupture.<br />Rendre l’idée possible.', text: 'La complémentarité des fondateurs rappelle que l’entrepreneuriat est aussi une construction collective. L’exploration technique et la compréhension des usages se renforcent.', principle: 'Curiosité · Complémentarité · Exploration', image: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Paul_G._Allen.jpg', credit: 'Miles Harris · CC BY-SA 3.0', source: 2 },
   { name: 'Satya Nadella', role: 'DIRECTEUR GÉNÉRAL DEPUIS 2014', era: 'Le leadership du renouveau', title: 'Faire grandir les idées.<br />Et les personnes.', text: 'Nadella place l’apprentissage au cœur du renouvellement culturel. L’empathie, l’écoute du client et la collaboration deviennent des repères pour accompagner la stratégie cloud et IA.', principle: 'Empathie · Apprentissage · Collaboration', image: 'https://news.microsoft.com/source/wp-content/uploads/2024/07/MS-Exec-Nadella-Satya-2017-08-31-22-2-455x683.jpg', credit: 'Brian Smale / Microsoft · CC BY-SA 4.0', source: 5 },
 ];
