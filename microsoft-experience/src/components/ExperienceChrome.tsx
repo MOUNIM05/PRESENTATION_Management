@@ -64,7 +64,7 @@ export function ExperienceHeader({
     <header className="site-header select-none">
       <button className="brand" onClick={() => navigate(0)} aria-label="Microsoft — retour à l’accueil">
         <MicrosoftMark /><span>Microsoft</span><i />
-        <small>ÉTUDE DE<br />MANAGEMENT</small>
+        <small>ÉTUDE DE<br />GESTION</small>
       </button>
       <nav className="desktop-nav" aria-label="Navigation principale">
         <button onClick={() => navigate(0)} className={active < 2 ? 'active' : ''}>Accueil</button>
@@ -80,7 +80,7 @@ export function ExperienceHeader({
     </header>
     <AnimatePresence>
       {menuOpen && <motion.nav id="mobile-navigation" className="mobile-menu" aria-label="Navigation mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} data-lenis-prevent>
-        <span className="small-label">LE MANAGEMENT EN PERSPECTIVE</span>
+        <span className="small-label">LA GESTION EN PERSPECTIVE</span>
         <span className="mobile-menu-word" aria-hidden="true">Explorer.</span>
         <button onClick={() => navigate(0)}>Accueil<Plus size={23} /></button>
         <button onClick={() => navigate('chapitres')}>Les chapitres<Plus size={23} /></button>

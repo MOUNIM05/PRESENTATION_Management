@@ -94,7 +94,7 @@ export function Dialog({ open, title, children, onClose, aside = false }: { open
   }, [open, onClose]);
   return <AnimatePresence>{open && <motion.div className={`dialog-backdrop ${aside ? 'aside-backdrop' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
     <motion.div ref={ref} className={`dialog ${aside ? 'notes-dialog' : ''}`} role="dialog" aria-modal="true" aria-label={title} data-lenis-prevent onClick={event => event.stopPropagation()} initial={aside ? { x: 40 } : { y: 25, scale: .98 }} animate={{ x: 0, y: 0, scale: 1 }} exit={aside ? { x: 40 } : { y: 25, scale: .98 }}>
-      <div className="dialog-heading"><span className="small-label">MICROSOFT · ÉTUDE DE MANAGEMENT</span><button className="icon-button" onClick={onClose} aria-label="Fermer"><X size={20} /></button></div>
+      <div className="dialog-heading"><span className="small-label">MICROSOFT · ÉTUDE DE GESTION</span><button className="icon-button" onClick={onClose} aria-label="Fermer"><X size={20} /></button></div>
       <h2>{title}</h2>{children}
     </motion.div>
   </motion.div>}</AnimatePresence>;

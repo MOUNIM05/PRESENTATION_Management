@@ -130,7 +130,7 @@ main { position: relative; z-index: 2; pointer-events: none; }
 .hero-copy { position: relative; z-index: 2; width: 56%; padding-top: clamp(208px, 25svh, 290px); padding-bottom: 205px; pointer-events: auto; }
 .hero-brand { display: flex; align-items: center; gap: 13px; margin-bottom: 25px; font-size: 12px; letter-spacing: 5px; color: #adcae8; }
 .tiny-line { width: 30px; height: 1px; background: #61bfff; }
-h1 { font: 400 clamp(72px, 8vw, 132px)/.99 var(--display); letter-spacing: -.075em; color: #f7faff; }
+h1 { font: 400 clamp(62px, 7vw, 116px)/.99 var(--display); letter-spacing: -.075em; color: #f7faff; }
 h1 > span { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; letter-spacing: -.065em; color: #d0e2f7; }
 .hero-translation { margin-top: 24px; font-size: 16px; line-height: 1.65; color: #b8cbe2; }
 .hero-description { max-width: 490px; margin-top: 18px; font-size: 16px; line-height: 1.85; color: #8fa3bf; }
@@ -547,7 +547,7 @@ h1 > span { font-family: Georgia, 'Times New Roman', serif; font-style: italic; 
   .hero-topline { top: 111px; }
   .hero-inner { min-height: 1120px; }
   .hero-copy { width: 100%; padding-top: 455px; padding-bottom: 205px; }
-  h1 { font-size: clamp(80px, 12vw, 110px); }
+  h1 { font-size: clamp(68px, 10vw, 104px); }
   .hero-description { max-width: 530px; }
   .hero-art-frame { top: 151px; bottom: auto; left: var(--gutter); right: var(--gutter); width: auto; height: 245px; }
   .hero-art-label { top: 12px; left: 14px; font-size: 12px; }
@@ -654,7 +654,7 @@ h1 > span { font-family: Georgia, 'Times New Roman', serif; font-style: italic; 
   .hero-topline { top: 108px; font-size: 12px; letter-spacing: .65px; }
   .hero-copy { padding-top: 407px; padding-bottom: 210px; }
   .hero-brand { margin-bottom: 22px; font-size: 12px; letter-spacing: 3px; }
-  h1 { font-size: clamp(58px, 15vw, 88px); line-height: 1.04; }
+  h1 { font-size: clamp(42px, 12vw, 72px); line-height: 1.04; }
   .hero-translation { margin-top: 20px; font-size: 16px; }
   .hero-description { margin-top: 14px; font-size: 16px; line-height: 1.85; }
   .hero-cta { margin-top: 25px; font-size: 14px; }

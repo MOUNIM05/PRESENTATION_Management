@@ -1,6 +1,6 @@
-# Microsoft — Beyond Technology
+# Microsoft — Au-delà de la technologie
 
-Une expérience académique de management en français : douze scènes immersives, cinq chapitres et un environnement Three.js original. Les titres de marque demandés à l’ouverture et à la conclusion sont conservés en anglais.
+Une expérience académique de management en français : douze scènes immersives, cinq chapitres et un environnement Three.js original. Les textes affichés, les titres et les libellés des références sont en français ; les marques et noms de produits sont conservés.
 
 ## Lancer le projet
 
